@@ -1,0 +1,536 @@
+/* ============================================
+   RESET CSS MINIMAL
+   ============================================ */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ============================================
+   VARIABLES CSS (palette & typo)
+   ============================================ */
+:root {
+    --vert-olive:   #6C8C55;
+    --vert-fonce:   #5A7548;
+    --beige:        #F5F3E7;
+    --beige-creme:  #EDEADE;
+    --gris-texte:   #333333;
+    --gris-leger:   #666666;
+    --blanc:        #ffffff;
+    --bordure:      #d4cfb8;
+
+    --font-titre:   'Playfair Display', serif;
+    --font-corps:   'Open Sans', sans-serif;
+
+    --ombre:        0 2px 12px rgba(0,0,0,0.08);
+    --radius:       8px;
+    --transition:   0.3s ease;
+}
+
+/* ============================================
+   BASE
+   ============================================ */
+body {
+    font-family: var(--font-corps);
+    background-color: var(--beige);
+    color: var(--gris-texte);
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+a {
+    color: var(--vert-olive);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+a:hover { color: var(--vert-fonce); }
+
+h1, h2, h3 {
+    font-family: var(--font-titre);
+    color: var(--vert-olive);
+    line-height: 1.3;
+    margin-bottom: 1rem;
+}
+
+h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+h2 { font-size: clamp(1.4rem, 3vw, 2rem); }
+h3 { font-size: clamp(1.1rem, 2vw, 1.4rem); }
+
+p  { margin-bottom: 1rem; color: var(--gris-texte); }
+
+img { max-width: 100%; height: auto; display: block; }
+
+ul { list-style: none; }
+
+/* ============================================
+   UTILITAIRES
+   ============================================ */
+.text-center { text-align: center; }
+.bg-creme    { background-color: var(--beige-creme); }
+
+.btn {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    background-color: var(--vert-olive);
+    color: var(--blanc);
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-family: var(--font-corps);
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background-color var(--transition), transform var(--transition);
+    text-decoration: none;
+}
+.btn:hover {
+    background-color: var(--vert-fonce);
+    color: var(--blanc);
+    transform: translateY(-2px);
+}
+
+/* ============================================
+   SECTIONS — mise en page générale
+   ============================================ */
+.section {
+    padding: 4rem 1.5rem;
+}
+
+.section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.section-intro {
+    font-size: 1.1rem;
+    color: var(--gris-leger);
+    max-width: 620px;
+    margin: 0 auto 2rem;
+}
+
+/* Deux colonnes */
+.two-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+.two-cols.reverse { direction: rtl; }
+.two-cols.reverse > * { direction: ltr; }
+
+/* ============================================
+   HEADER
+   ============================================ */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--blanc);
+    border-bottom: 2px solid var(--vert-olive);
+    box-shadow: var(--ombre);
+}
+
+.header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+/* Logo */
+.site-logo a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--vert-olive);
+    font-family: var(--font-titre);
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+.logo-icon { font-size: 1.6rem; }
+
+/* Nav */
+.main-nav ul {
+    display: flex;
+    gap: 2rem;
+}
+.main-nav a {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--gris-texte);
+    padding: 0.25rem 0;
+    border-bottom: 2px solid transparent;
+    transition: color var(--transition), border-color var(--transition);
+}
+.main-nav a:hover {
+    color: var(--vert-olive);
+    border-color: var(--vert-olive);
+}
+
+/* Burger (mobile) */
+.burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+}
+.burger span {
+    display: block;
+    width: 26px;
+    height: 3px;
+    background-color: var(--vert-olive);
+    border-radius: 2px;
+    transition: transform var(--transition), opacity var(--transition);
+}
+.burger.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.burger.active span:nth-child(2) { opacity: 0; }
+.burger.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* ============================================
+   HERO
+   ============================================ */
+.hero {
+    position: relative;
+    min-height: 520px;
+    background-image: url('assets/img/hero-header.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(0,0,0,0.55), rgba(0,0,0,0.15));
+    display: flex;
+    align-items: center;
+    padding: 2rem 1.5rem;
+}
+
+.hero-content {
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: 5%;
+}
+.hero-content h1 {
+    color: var(--blanc);
+    margin-bottom: 1rem;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+.hero-content p {
+    color: rgba(255,255,255,0.9);
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ============================================
+   PRÉSENTATION (index)
+   ============================================ */
+.presentation .col-image img {
+    border-radius: var(--radius);
+    box-shadow: var(--ombre);
+    object-fit: cover;
+    height: 380px;
+    width: 100%;
+}
+
+.valeurs-list {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+.valeurs-list li {
+    font-size: 0.95rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--bordure);
+}
+
+/* ============================================
+   À PROPOS (index)
+   ============================================ */
+.a-propos {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+}
+.portrait {
+    border-radius: 50%;
+    width: 280px;
+    height: 280px;
+    object-fit: cover;
+    margin: 0 auto;
+    border: 4px solid var(--vert-olive);
+    box-shadow: var(--ombre);
+}
+
+/* ============================================
+   FONCTIONNEMENT (index)
+   ============================================ */
+.etapes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 2.5rem;
+}
+
+.etape {
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: var(--radius);
+    padding: 2rem;
+    text-align: center;
+    box-shadow: var(--ombre);
+    transition: transform var(--transition);
+}
+.etape:hover { transform: translateY(-4px); }
+
+.etape-numero {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: var(--vert-olive);
+    color: var(--blanc);
+    font-family: var(--font-titre);
+    font-size: 1.6rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+}
+
+/* ============================================
+   PAGE PRODUITS — En-tête
+   ============================================ */
+.produits-header {
+    padding-bottom: 1rem;
+}
+
+.saison-badge {
+    display: inline-block;
+    background-color: var(--vert-olive);
+    color: var(--blanc);
+    padding: 0.4rem 1.2rem;
+    border-radius: 20px;
+    font-size: 0.95rem;
+    margin-top: 0.5rem;
+}
+
+/* ============================================
+   PAGE PRODUITS — Filtres
+   ============================================ */
+.filtres {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+.filtres-groupe {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+.btn-filtre {
+    padding: 0.6rem 1.4rem;
+    background-color: var(--blanc);
+    color: var(--vert-olive);
+    border: 2px solid var(--vert-olive);
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: var(--font-corps);
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: background-color var(--transition), color var(--transition);
+}
+.btn-filtre:hover,
+.btn-filtre.active {
+    background-color: var(--vert-olive);
+    color: var(--blanc);
+}
+
+/* ============================================
+   PAGE PRODUITS — Grille de cartes
+   ============================================ */
+.produits-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.8rem;
+}
+
+.produit-card {
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--ombre);
+    transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+.produit-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+/* Masquage JS */
+.produit-card.hidden {
+    display: none;
+}
+
+.produit-image {
+    height: 200px;
+    overflow: hidden;
+    background-color: var(--beige-creme);
+}
+.produit-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+.produit-card:hover .produit-image img {
+    transform: scale(1.05);
+}
+
+.produit-infos {
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+.produit-infos h2 {
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+}
+.produit-description {
+    font-size: 0.9rem;
+    color: var(--gris-leger);
+    flex-grow: 1;
+    margin-bottom: 1rem;
+}
+
+.produit-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+/* Tags saison et jours */
+.tag-saison,
+.tag-jour {
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.25rem 0.7rem;
+    border-radius: 12px;
+}
+.tag-saison {
+    background-color: var(--beige-creme);
+    color: var(--vert-fonce);
+    border: 1px solid var(--bordure);
+}
+.tag-jour {
+    background-color: var(--vert-olive);
+    color: var(--blanc);
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.site-footer {
+    background-color: var(--gris-texte);
+    color: var(--blanc);
+    padding: 3rem 1.5rem;
+    margin-top: 2rem;
+}
+
+.footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.site-footer h3 {
+    color: #a8c47a;
+    font-size: 1rem;
+    margin-bottom: 0.8rem;
+}
+.site-footer p {
+    color: rgba(255,255,255,0.8);
+    font-size: 0.9rem;
+    margin-bottom: 0.4rem;
+}
+.site-footer a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: underline;
+}
+.site-footer a:hover { color: #a8c47a; }
+
+/* ============================================
+   RESPONSIVE — Tablette
+   ============================================ */
+@media (max-width: 900px) {
+    .two-cols,
+    .etapes-grid,
+    .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    .two-cols.reverse { direction: ltr; }
+    .portrait { width: 200px; height: 200px; }
+    .hero { min-height: 380px; }
+    .hero-content { margin: 0 auto; }
+}
+
+/* ============================================
+   RESPONSIVE — Mobile
+   ============================================ */
+@media (max-width: 600px) {
+    .burger { display: flex; }
+
+    .main-nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background-color: var(--blanc);
+        border-top: 1px solid var(--bordure);
+        box-shadow: var(--ombre);
+        z-index: 99;
+    }
+    .main-nav.open { display: block; }
+    .main-nav ul {
+        flex-direction: column;
+        gap: 0;
+        padding: 0.5rem 0;
+    }
+    .main-nav li a {
+        display: block;
+        padding: 0.9rem 1.5rem;
+        border-bottom: 1px solid var(--bordure);
+    }
+
+    .hero { min-height: 300px; }
+    .hero-content h1 { font-size: 1.5rem; }
+    .produits-container { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+    .section { padding: 2.5rem 1rem; }
+}

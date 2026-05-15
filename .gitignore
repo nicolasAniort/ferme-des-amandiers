@@ -1,0 +1,17 @@
+# Fichiers sensibles
+data/db.php
+
+# Fichiers OS
+.DS_Store
+Thumbs.db
+
+# Fichiers éditeur
+.vscode/
+*.sublime-workspace
+
+# Logs
+*.log
+
+# Fichiers temporaires PHP
+*.swp
+*~
